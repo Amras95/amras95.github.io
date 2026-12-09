@@ -51,7 +51,7 @@ h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,6vw,60px);line-he
 .ba button{font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(13,17,23,.75);color:var(--muted);cursor:pointer}
 .ba button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .thumbs{display:flex;gap:8px;margin-top:14px}
-.thumbs img{width:31%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
+.thumbs img{flex:1 1 0;min-width:0;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
 .thumbs img.on,.thumbs img:hover{border-color:var(--accent);opacity:1}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
 .lang{position:relative;margin-left:18px}
@@ -271,7 +271,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
           </div>
           <div class="chips"><span class="chip">Accesibilidad</span><span class="chip">OCR</span><span class="chip">Text-to-speech</span><span class="chip">Windows</span></div>
         </div>
-        <div style="order:1;display:flex;flex-direction:column">
+        <div style="order:1;display:flex;flex-direction:column;min-width:0">
           <div class="media" style="aspect-ratio:16/9;min-height:0">
             <div class="ba" id="ag-ba" style="display:none"><button class="on" data-src="assets/ariadna-web-ca.jpg">Original (catalán)</button><button data-src="assets/ariadna-web-es.jpg">Traducido (español)</button></div>
             <img id="ag-main" src="assets/ariadna-3.jpg" alt="Ariadna Guide en funcionamiento">
@@ -335,7 +335,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
           <div class="chips"><span class="chip">Unreal Engine</span><span class="chip">Modding</span><span class="chip">Animación</span></div>
           <div class="links"><a href="https://gamebanana.com/members/3582562" target="_blank" rel="noopener">GameBanana ↗</a></div>
         </div>
-        <div style="order:1;display:flex;flex-direction:column">
+        <div style="order:1;display:flex;flex-direction:column;min-width:0">
           <div class="media" style="aspect-ratio:16/9;min-height:0">
             <video id="md-video" src="assets/mods-clip.mp4" poster="assets/mods-poster.jpg" autoplay muted loop playsinline></video>
             <img id="md-img" alt="Mod en funcionamiento" style="display:none">
