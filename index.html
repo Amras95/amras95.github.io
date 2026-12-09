@@ -51,7 +51,7 @@ h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,6vw,60px);line-he
 .ba button{font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(13,17,23,.75);color:var(--muted);cursor:pointer}
 .ba button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .thumbs{display:flex;gap:8px;margin-top:14px}
-.thumbs img{flex:1 1 0;min-width:0;width:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
+.thumbs img{width:31%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
 .thumbs img.on,.thumbs img:hover{border-color:var(--accent);opacity:1}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
 .lang{position:relative;margin-left:18px}
@@ -108,7 +108,9 @@ h3{font-family:"Space Grotesk",sans-serif;font-size:21px;margin:0 0 6px}
 .status.live{color:var(--accent2)}
 .card p{color:var(--muted);margin:6px 0 0;font-size:15px}
 .card .links{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:600}
-.featured{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr}
+.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#md-thumbs img{width:calc(25% - 6px)}
+.media video{background:#000}
 .featured .media{aspect-ratio:auto;min-height:280px}
 
 /* skills */
