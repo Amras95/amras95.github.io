@@ -54,11 +54,18 @@ h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,6vw,60px);line-he
 .thumbs img{width:31%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
 .thumbs img.on,.thumbs img:hover{border-color:var(--accent);opacity:1}
 .cap{font-size:13px;color:var(--muted);margin-top:8px}
-.lang{display:flex;gap:6px;margin-left:18px}
-.lang button{background:none;border:2px solid transparent;border-radius:6px;padding:2px;cursor:pointer;line-height:0;opacity:.5;transition:opacity .2s}
-.lang button:hover{opacity:.85}
-.lang button.on{opacity:1;border-color:var(--accent)}
+.lang{position:relative;margin-left:18px}
+.lang .cur{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text);font:600 13px Inter,sans-serif;cursor:pointer}
+.lang .cur:hover,.lang.open .cur{border-color:var(--accent)}
+.lang .caret{color:var(--muted);transition:transform .2s}
+.lang.open .caret{transform:rotate(180deg)}
+.lang .menu{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none}
+.lang.open .menu{display:block}
+.lang .menu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:6px;padding:8px 10px;color:var(--text);font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.lang .menu button:hover{background:rgba(91,141,239,.12)}
+.lang .menu button.on{background:rgba(91,141,239,.18);color:#fff}
 .lang svg{border-radius:3px;display:block}
+.lang .caret{border-radius:0}
 nav .right{display:flex;align-items:center}
 /* sections */
 section{padding:80px 0;border-bottom:1px solid var(--line)}
@@ -138,9 +145,12 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 30 20" width="26" height="17"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></button>
-      <button data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" width="26" height="17"><clipPath id="uk"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+    <div class="lang">
+      <button class="cur" aria-haspopup="true" aria-expanded="false" aria-label="Idioma / Language"><span class="cf"></span><span class="cc">ES</span><svg class="caret" viewBox="0 0 10 6" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <div class="menu" role="menu">
+      <button data-lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 30 20" width="26" height="17"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span>Español</span></button>
+      <button data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" width="26" height="17"><clipPath id="uk"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="ukt"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></button>
+      </div>
     </div>
     </div>
   </div>
@@ -388,10 +398,15 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
     nodes.forEach(function(x){x[0].nodeValue=l==='en'?x[2]:x[1]});
     attrs.forEach(function(x){x[0].setAttribute(x[1],l==='en'?x[3]:x[2])});
     document.documentElement.lang=l;
-    document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
+    document.querySelectorAll('.lang .menu button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l);if(b.dataset.lang===l){document.querySelector('.lang .cf').innerHTML=b.querySelector('svg').outerHTML.replace(/id="uk/g,'id="ukc').replace(/#uk/g,'#ukc')}});document.querySelector('.lang .cc').textContent=l.toUpperCase();
     try{localStorage.setItem('lang',l)}catch(e){}
   }
-  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang)})});
+  var lw=document.querySelector('.lang'),cur=lw.querySelector('.cur');
+  function close(){lw.classList.remove('open');cur.setAttribute('aria-expanded','false')}
+  cur.addEventListener('click',function(e){e.stopPropagation();var o=lw.classList.toggle('open');cur.setAttribute('aria-expanded',o)});
+  document.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.querySelectorAll('.lang .menu button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();set(b.dataset.lang);close()})});
   var l=null;try{l=localStorage.getItem('lang')}catch(e){}
   if(!l)l=(navigator.language||'es').toLowerCase().indexOf('es')===0?'es':'en';
   set(l);
