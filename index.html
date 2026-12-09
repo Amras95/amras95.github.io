@@ -43,6 +43,17 @@ h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(36px,6vw,60px);line-he
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{filter:brightness(1.1)}
 
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.avatar{width:240px;height:240px;border-radius:50%;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 2px var(--accent),0 20px 50px rgba(0,0,0,.45)}
+.media.contain{background:radial-gradient(circle at 50% 40%,#1f3150,#111a26)}
+.media.contain img{width:auto;height:72%;object-fit:contain}
+.ba{position:absolute;top:12px;left:12px;display:flex;gap:6px;z-index:2}
+.ba button{font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(13,17,23,.75);color:var(--muted);cursor:pointer}
+.ba button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.thumbs{display:flex;gap:8px;margin-top:14px}
+.thumbs img{width:31%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
+.thumbs img.on,.thumbs img:hover{border-color:var(--accent);opacity:1}
+.cap{font-size:13px;color:var(--muted);margin-top:8px}
 /* sections */
 section{padding:80px 0;border-bottom:1px solid var(--line)}
 .kicker{font-size:13px;color:var(--accent2);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
@@ -99,6 +110,8 @@ h3{font-family:"Space Grotesk",sans-serif;font-size:21px;margin:0 0 6px}
 footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 
 @media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .avatar{width:160px;height:160px;order:-1}
   nav ul{display:none}
   .about,.featured{grid-template-columns:1fr}
   .hero{padding:64px 0 52px}
@@ -123,6 +136,7 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
 
 <header class="hero">
   <div class="wrap">
+    <div>
     <span class="tag mono">Abierto a nuevas oportunidades en QA</span>
     <h1>Miguel Jesús<br>Moreno Hernández</h1>
     <p class="role"><b>QA Automation Engineer</b> con 4 años en testing de aplicaciones web de banca y telecomunicaciones. Fuera del trabajo construyo mis propios proyectos: un bot de Discord con web y apps, herramientas para revivir juegos cerrados, apps de accesibilidad y videojuegos.</p>
@@ -131,6 +145,8 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
       <a class="btn" href="https://linkedin.com/in/miguel-jesus-hernandez" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/Amras95" target="_blank" rel="noopener">GitHub</a>
     </div>
+    </div>
+    <img class="avatar" src="assets/miguel.jpg" alt="Foto de Miguel Jesús Moreno Hernández">
   </div>
 </header>
 
@@ -207,9 +223,8 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
     <div class="grid">
 
       <article class="card featured">
-        <div class="media">
-          <span class="ph">ORPHEUS</span>
-          <img src="assets/orpheus.png" alt="Captura del panel web de Orpheus" onerror="this.remove()">
+        <div class="media contain">
+          <img src="assets/orpheus.png" alt="Logo de Orpheus">
         </div>
         <div class="body">
           <div class="status live mono">● En producción · verificado por Discord</div>
@@ -221,10 +236,31 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
         </div>
       </article>
 
+      <article class="card featured">
+        <div class="body" style="order:2">
+          <div class="status mono">◐ En desarrollo · en pruebas con testers</div>
+          <h3>Ariadna Guide</h3>
+          <p>App de escritorio para Windows que añade capas de accesibilidad a los videojuegos: traducción en pantalla por OCR y lectura en voz alta opcional, pensada para quien tiene barreras de idioma, de atención o motoras.</p>
+          <p>La traducción se superpone sobre el texto original, tanto en juegos como en webs.</p>
+          <div class="thumbs" id="ag-thumbs">
+            <img class="on" src="assets/ariadna-3.jpg" alt="Diálogo de Ace Attorney traducido" data-cap="Diálogo de un juego traducido en tiempo real">
+            <img src="assets/ariadna-2.jpg" alt="Menú traducido" data-cap="Menú de selección de episodio traducido">
+            <img src="assets/ariadna-web-ca.jpg" alt="Web en catalán" data-cap="Web en catalán: pulsa Original / Traducido" data-web="1">
+          </div>
+          <div class="chips"><span class="chip">Accesibilidad</span><span class="chip">OCR</span><span class="chip">Text-to-speech</span><span class="chip">Windows</span></div>
+        </div>
+        <div style="order:1;display:flex;flex-direction:column">
+          <div class="media" style="aspect-ratio:16/9;min-height:0">
+            <div class="ba" id="ag-ba" style="display:none"><button class="on" data-src="assets/ariadna-web-ca.jpg">Original (catalán)</button><button data-src="assets/ariadna-web-es.jpg">Traducido (español)</button></div>
+            <img id="ag-main" src="assets/ariadna-3.jpg" alt="Ariadna Guide en funcionamiento">
+          </div>
+          <div class="cap" id="ag-cap" style="padding:0 16px 12px">Diálogo de un juego traducido en tiempo real</div>
+        </div>
+      </article>
+
       <article class="card">
         <div class="media">
-          <span class="ph">CRIMESIGHT</span>
-          <img src="assets/crimesight.png" alt="Captura de Crimesight Revival" onerror="this.remove()">
+          <img src="assets/crimesight.jpg" alt="Crimesight">
         </div>
         <div class="body">
           <div class="status live mono">● Publicado · con jugadores activos</div>
@@ -235,18 +271,6 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
         </div>
       </article>
 
-      <article class="card">
-        <div class="media">
-          <span class="ph">ARIADNA</span>
-          <img src="assets/ariadna.png" alt="Captura de Ariadna Guide" onerror="this.remove()">
-        </div>
-        <div class="body">
-          <div class="status mono">◐ En desarrollo · en pruebas con testers</div>
-          <h3>Ariadna Guide</h3>
-          <p>App de escritorio para Windows que añade capas de accesibilidad a los videojuegos: traducción en pantalla por OCR y lectura en voz alta opcional, pensada para quien tiene barreras de idioma, de atención o motoras.</p>
-          <div class="chips"><span class="chip">Accesibilidad</span><span class="chip">OCR</span><span class="chip">Text-to-speech</span><span class="chip">Windows</span></div>
-        </div>
-      </article>
 
       <article class="card">
         <div class="media">
@@ -321,6 +345,25 @@ footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
   </div>
 </section>
 
+<script>
+(function(){
+  var main=document.getElementById('ag-main'),cap=document.getElementById('ag-cap'),ba=document.getElementById('ag-ba');
+  document.querySelectorAll('#ag-thumbs img').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('#ag-thumbs img').forEach(function(x){x.classList.remove('on')});
+      t.classList.add('on');main.src=t.src;cap.textContent=t.dataset.cap;
+      ba.style.display=t.dataset.web?'flex':'none';
+      if(t.dataset.web){ba.querySelectorAll('button').forEach(function(b,i){b.classList.toggle('on',i===0)})}
+    });
+  });
+  ba.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click',function(){
+      ba.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');main.src=b.dataset.src;
+    });
+  });
+})();
+</script>
 <footer>© 2026 Miguel Jesús Moreno Hernández</footer>
 
 </body>
